@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WorldArchitect.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:WorldArchitect.Views"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="800"
+        Width="800"
+        Height="800"
+        x:Class="WorldArchitect.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="WorldArchitect">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- MapRender должен быть первым элементом и занимать основное пространство -->
+        <views:MapRender BiomeMap="{Binding BiomeMap}" Grid.Row="0"
+                         IsHitTestVisible="True" Focusable="True"/>
+    
+        <!-- Остальные элементы поверх карты -->
+        <Border Background="#80000000" IsVisible="{Binding IsGenerating}" Grid.Row="0"
+                IsHitTestVisible="False"> <!-- Важно: отключаем обработку событий -->
+            <!-- ... -->
+        </Border>
+        
+        <!-- Панель управления - в отдельной строке -->
+        <StackPanel Orientation="Horizontal" Margin="5" Grid.Row="1" HorizontalAlignment="Center">
+            <TextBlock Text="Seed:" VerticalAlignment="Center" Margin="5"/>
+            <TextBox Text="{Binding Seed}" Width="60" Margin="5"/>
+            <TextBlock Text="Scale:" VerticalAlignment="Center" Margin="5"/>
+            <Slider Minimum="0.001" Maximum="0.1" Value="{Binding Scale}" Width="80" Margin="5"/>
+            <TextBlock Text="Octaves:" VerticalAlignment="Center" Margin="5"/>
+            <Slider Minimum="1" Maximum="8" Value="{Binding Octaves}" Width="80" Margin="5"/>
+            <TextBlock Text="Persistence:" VerticalAlignment="Center" Margin="5"/>
+            <Slider Minimum="0.1" Maximum="1.0" Value="{Binding Persistence}" Width="80" Margin="5"/>
+            <Button Content="Generate" Command="{Binding GenerateCommand}" Margin="5" Width="80"/>
+        </StackPanel>
+    </Grid>
+</Window>
